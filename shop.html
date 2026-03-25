@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     VOLTIQUEX — SHOP PAGE (shop.html)
+     Features: Category filter, Search, All products
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — Voltique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html" class="active">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-icon-btn">
+      🛒<span class="cart-badge">0</span>
+    </a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">🏠 Home</a>
+  <a href="shop.html">🛍️ Shop</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="contact.html">📞 Contact</a>
+  <a href="cart.html">🛒 Cart</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <h1>Our <span class="glow-text">Shop</span></h1>
+  <p>Browse all products — electronics, shoes, clothing, and daily essentials.</p>
+</div>
+
+<!-- SHOP CONTENT -->
+<section>
+  <div class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> › <span>Shop</span>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-cat="All">All</button>
+      <button class="filter-btn" data-cat="Electronics">⚡ Electronics</button>
+      <button class="filter-btn" data-cat="Shoes">👟 Shoes</button>
+      <button class="filter-btn" data-cat="Clothing">👕 Clothing</button>
+      <button class="filter-btn" data-cat="Daily Needs">🧴 Daily Needs</button>
+      <input class="search-input" id="searchInput" type="text" placeholder="🔍 Search products..." />
+    </div>
+
+    <!-- Product count info -->
+    <p style="color:var(--text-d); font-size:.82rem; margin-bottom:1.5rem;" id="productCount"></p>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="shopGrid"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="icon">🔍</div>
+      <h3>No products found</h3>
+      <p>Try a different category or search term.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+        <p>Premium electronics, fashion and daily essentials. Based in Khulna, Bangladesh.</p>
+      </div>
+      <div class="footer-col"><h4>Categories</h4>
+        <ul>
+          <li><a href="#" onclick="filterByCategory('Electronics')">Electronics</a></li>
+          <li><a href="#" onclick="filterByCategory('Shoes')">Shoes</a></li>
+          <li><a href="#" onclick="filterByCategory('Clothing')">Clothing</a></li>
+          <li><a href="#" onclick="filterByCategory('Daily Needs')">Daily Needs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Return Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Khulna, BD</a></li>
+          <li><a href="tel:+8801700000000">📞 017-0000-0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Voltique. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* ── SHOP PAGE SCRIPT ── */
+
+let activeCategory = 'All';
+let searchTerm = '';
+
+/** Render products based on current filters */
+function renderShop() {
+  let filtered = products;
+
+  /* Category filter */
+  if (activeCategory !== 'All') {
+    filtered = filtered.filter(p => p.category === activeCategory);
+  }
+
+  /* Search filter */
+  if (searchTerm) {
+    const q = searchTerm.toLowerCase();
+    filtered = filtered.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q)
+    );
+  }
+
+  const grid = document.getElementById('shopGrid');
+  const empty = document.getElementById('emptyState');
+  const count = document.getElementById('productCount');
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    count.textContent = '';
+  } else {
+    empty.style.display = 'none';
+    grid.innerHTML = filtered.map(p => {
+      /* Make product card link to detail page */
+      const card = buildProductCard(p);
+      /* Wrap the image in a link to product detail */
+      return card.replace(
+        'class="product-img-wrap"',
+        `class="product-img-wrap" onclick="window.location='product.html?id=${p.id}'" style="cursor:pointer"`
+      );
+    }).join('');
+    count.textContent = `Showing ${filtered.length} product${filtered.length !== 1 ? 's' : ''}`;
+  }
+}
+
+/** Filter by category (called by filter buttons & footer links) */
+function filterByCategory(cat) {
+  activeCategory = cat;
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === cat);
+  });
+  renderShop();
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* Check URL param for pre-selected category */
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  if (catParam) filterByCategory(catParam);
+
+  /* Filter button clicks */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => filterByCategory(btn.dataset.cat));
+  });
+
+  /* Search input */
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchTerm = e.target.value.trim();
+    renderShop();
+  });
+
+  renderShop();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     VOLTIQUEX — PRODUCT DETAIL PAGE (product.html)
+     Usage: product.html?id=1  (id = product id from main.js)
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product — Voltique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-icon-btn">
+      🛒<span class="cart-badge">0</span>
+    </a>
+  </div>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">🏠 Home</a>
+  <a href="shop.html">🛍️ Shop</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="contact.html">📞 Contact</a>
+  <a href="cart.html">🛒 Cart</a>
+</div>
+
+<!-- PRODUCT DETAIL CONTENT -->
+<section>
+  <div class="container">
+
+    <!-- Breadcrumb (updated by JS) -->
+    <div class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a> ›
+      <a href="shop.html">Shop</a> ›
+      <span id="breadcrumbName">Product</span>
+    </div>
+
+    <!-- Main product layout -->
+    <div class="product-detail-grid" id="productDetail">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Related products -->
+    <div style="margin-top: 5rem;">
+      <div class="section-label">
+        <div class="tag">You May Also Like</div>
+        <h2>Related <span class="highlight">Products</span></h2>
+      </div>
+      <div class="products-grid" id="relatedGrid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+        <p>Premium electronics, fashion and daily essentials. Based in Khulna, Bangladesh.</p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html">All Products</a></li>
+          <li><a href="cart.html">My Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col"><h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Khulna, BD</a></li>
+          <li><a href="tel:+8801700000000">📞 017-0000-0000</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Voltique. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* ── PRODUCT DETAIL PAGE SCRIPT ── */
+
+let detailQty = 1;
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* Get product ID from URL ?id=X */
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const product = products.find(p => p.id === id);
+
+  if (!product) {
+    document.getElementById('productDetail').innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1;">
+        <div class="icon">😕</div>
+        <h3>Product not found</h3>
+        <p>This product may have been removed.</p>
+        <a href="shop.html" class="btn btn-primary" style="margin-top:1rem;">Back to Shop</a>
+      </div>`;
+    return;
+  }
+
+  /* Update page title */
+  document.title = `${product.name} — Voltique`;
+
+  /* Update breadcrumb */
+  document.getElementById('breadcrumbName').textContent = product.name;
+  document.querySelector('#breadcrumb a:last-of-type').href = `shop.html?cat=${encodeURIComponent(product.category)}`;
+
+  /* Stock info */
+  const stockInfo = product.stock === 0
+    ? `<span style="color:var(--danger)">❌ Out of Stock</span>`
+    : product.stock <= 5
+    ? `<span style="color:#fb923c">⚠️ Only ${product.stock} left!</span>`
+    : `<span style="color:var(--success)">✅ In Stock (${product.stock} available)</span>`;
+
+  const oldPriceHTML = product.oldPrice
+    ? `<span style="font-size:1.1rem;color:var(--text-d);text-decoration:line-through;margin-right:.5rem;">৳${product.oldPrice.toLocaleString()}</span>` : '';
+
+  const imgContent = product.image
+    ? `<img src="${product.image}" alt="${product.name}">`
+    : product.emoji;
+
+  /* Render detail layout */
+  document.getElementById('productDetail').innerHTML = `
+    <div class="product-detail-img fade-up">${imgContent}</div>
+    <div class="product-detail-info fade-up-1">
+      <div class="tag">${product.category}</div>
+      <h1 style="margin-top:.8rem;">${product.name}</h1>
+      ${product.badge ? `<div style="margin:.5rem 0;"><span class="product-badge" style="position:static;display:inline-block;">${product.badge}</span></div>` : ''}
+      <div class="price">${oldPriceHTML}৳${product.price.toLocaleString()}</div>
+      <p class="desc">${product.description}</p>
+      <p style="font-size:.85rem;margin-bottom:1.2rem;">${stockInfo}</p>
+
+      <div class="detail-tags">
+        <span class="detail-tag">📦 Free Delivery Khulna</span>
+        <span class="detail-tag">🔄 7-Day Return</span>
+        <span class="detail-tag">✅ Authentic</span>
+      </div>
+
+      <div class="qty-control">
+        <span style="font-size:.85rem;color:var(--text-m);">Quantity:</span>
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-val" id="qtyVal">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="handleAddToCart(${product.id})" ${product.stock===0 ? 'disabled style="opacity:.4;cursor:not-allowed;"' : ''}>
+          🛒 Add to Cart
+        </button>
+        <a href="cart.html" class="btn btn-outline">View Cart</a>
+      </div>
+
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:.82rem;color:var(--text-m);">
+        💬 Need help? Call us: <strong style="color:var(--text);">017-0000-0000</strong> (Khulna, BD)
+      </div>
+    </div>`;
+
+  /* Render related products (same category, exclude current) */
+  const related = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+  if (related.length > 0) {
+    document.getElementById('relatedGrid').innerHTML = related.map(p =>
+      buildProductCard(p).replace(
+        'class="product-img-wrap"',
+        `class="product-img-wrap" onclick="window.location='product.html?id=${p.id}'" style="cursor:pointer"`
+      )
+    ).join('');
+  } else {
+    document.getElementById('relatedGrid').closest('div').style.display = 'none';
+  }
+});
+
+/** Change quantity on detail page */
+function changeQty(delta) {
+  const params = new URLSearchParams(window.location.search);
+  const id = parseInt(params.get('id'));
+  const product = products.find(p => p.id === id);
+  if (!product) return;
+  detailQty = Math.max(1, Math.min(detailQty + delta, product.stock));
+  document.getElementById('qtyVal').textContent = detailQty;
+}
+
+/** Add to cart from detail page with custom qty */
+function handleAddToCart(productId) {
+  addToCart(productId, detailQty);
+}
+</script>
+</body>
+</html>

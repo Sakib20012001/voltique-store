@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     VOLTIQUEX — HOME PAGE (index.html)
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voltique — Power Your Lifestyle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVIGATION BAR
+     ══════════════════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-icon-btn">
+      🛒<span class="cart-badge" id="cartBadge">0</span>
+    </a>
+    <a href="shop.html" class="btn btn-primary btn-sm">Shop Now</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="index.html">🏠 Home</a>
+  <a href="shop.html">🛍️ Shop</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="contact.html">📞 Contact</a>
+  <a href="cart.html">🛒 Cart</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO SECTION
+     ══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="tag fade-up">📍 Khulna, Bangladesh</div>
+    <h1 class="fade-up-1">
+      Power Your<br>
+      <span class="glow-text">Lifestyle</span> 🔥
+    </h1>
+    <p class="fade-up-2">
+      Electronics, fashion, and daily essentials — all in one premium store.
+      Discover products built for modern life, delivered to your door.
+    </p>
+    <div class="hero-btns fade-up-3">
+      <a href="shop.html" class="btn btn-primary">🛍️ Explore Shop</a>
+      <a href="about.html" class="btn btn-outline">Our Story</a>
+    </div>
+    <div class="hero-stats fade-up-4">
+      <div>
+        <div class="hero-stat-val">12+</div>
+        <div class="hero-stat-label">Products</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">4</div>
+        <div class="hero-stat-label">Categories</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">24/7</div>
+        <div class="hero-stat-label">Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     CATEGORIES
+     ══════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">
+      <div class="tag">Browse By</div>
+      <h2>Shop <span class="highlight">Categories</span></h2>
+      <p>Find exactly what you need from our four product categories.</p>
+    </div>
+    <div class="categories-grid" id="categoriesGrid">
+      <!-- Rendered by JS below -->
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FEATURED PRODUCTS
+     ══════════════════════════════════════════════════════════ -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="container">
+    <div class="section-label">
+      <div class="tag">Hand Picked</div>
+      <h2>Featured <span class="highlight">Products</span></h2>
+      <p>Our best-selling and newest arrivals across all categories.</p>
+    </div>
+    <div class="products-grid" id="featuredGrid">
+      <!-- Rendered by JS -->
+    </div>
+    <div style="text-align:center; margin-top: 3rem;">
+      <a href="shop.html" class="btn btn-ghost">View All Products →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WHY VOLTIQUE
+     ══════════════════════════════════════════════════════════ -->
+<section>
+  <div class="container">
+    <div class="section-label">
+      <div class="tag">Why Choose Us</div>
+      <h2>The <span class="highlight">Voltique</span> Advantage</h2>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); gap:1.2rem;">
+      <div class="value-item">
+        <div class="value-icon">⚡</div>
+        <div>
+          <h4>Fast Delivery</h4>
+          <p>Same-day delivery in Khulna. Next-day nationwide.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🛡️</div>
+        <div>
+          <h4>Genuine Products</h4>
+          <p>100% authentic items, verified before dispatch.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">💬</div>
+        <div>
+          <h4>24/7 Support</h4>
+          <p>WhatsApp & phone support, always available.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🔄</div>
+        <div>
+          <h4>Easy Returns</h4>
+          <p>7-day hassle-free returns on all products.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">Volt<span>ique</span></a>
+        <p>Premium electronics, fashion and daily essentials for modern Bangladesh. Based in Khulna.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="shop.html?cat=Electronics">Electronics</a></li>
+          <li><a href="shop.html?cat=Shoes">Shoes</a></li>
+          <li><a href="shop.html?cat=Clothing">Clothing</a></li>
+          <li><a href="shop.html?cat=Daily+Needs">Daily Needs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Return Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📍 Khulna, BD</a></li>
+          <li><a href="tel:+8801700000000">📞 017-0000-0000</a></li>
+          <li><a href="mailto:hello@voltique.bd">✉️ hello@voltique.bd</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Voltique. All rights reserved. Made with ❤️ in Khulna, Bangladesh.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Facebook">📘</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+        <a href="#" class="social-link" title="WhatsApp">💬</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+/* ── HOME PAGE SCRIPT ── */
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* Render category cards */
+  const categories = [
+    { name: 'Electronics', icon: '⚡', desc: 'Gadgets & Accessories', cat: 'Electronics' },
+    { name: 'Shoes', icon: '👟', desc: 'Sneakers & Casuals', cat: 'Shoes' },
+    { name: 'Clothing', icon: '👕', desc: 'Tees, Hoodies & More', cat: 'Clothing' },
+    { name: 'Daily Needs', icon: '🧴', desc: 'Everyday Essentials', cat: 'Daily Needs' },
+  ];
+  const catGrid = document.getElementById('categoriesGrid');
+  catGrid.innerHTML = categories.map(c => `
+    <a href="shop.html?cat=${encodeURIComponent(c.cat)}" class="category-card">
+      <div class="category-icon">${c.icon}</div>
+      <h3>${c.name}</h3>
+      <p>${c.desc}</p>
+    </a>
+  `).join('');
+
+  /* Render featured products (first 8 with badges, or first 8 overall) */
+  const featured = products.filter(p => p.badge).slice(0, 8);
+  const toShow = featured.length >= 4 ? featured : products.slice(0, 8);
+  document.getElementById('featuredGrid').innerHTML = toShow.map(buildProductCard).join('');
+});
+</script>
+</body>
+</html>
